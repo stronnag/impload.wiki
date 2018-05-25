@@ -3,7 +3,7 @@ ifdef::env-github[]
 endif::[]
 = impload - Simple CLI tool for uploading misson plans to iNav
 
-impload, aka iNav Mission Plan Loader, is a cross-platform tool to  upload missions in a number of file formats to iNav. It can also download missions and convert between file formats.
+impload, aka *iNav Mission Plan Loader*, is a cross-platform tool to  upload missions in a number of file formats to iNav. It can also download missions and convert between file formats.
 
 == Mission File formats
 
