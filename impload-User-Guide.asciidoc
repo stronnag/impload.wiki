@@ -18,6 +18,8 @@ https://github.com/stronnag/impload[impload] supports the following file formats
 
 * GPX. A common format often used for GPS information. https://github.com/stronnag/impload[impload] requires GPX files to have 'waypoint' data. The open source application `gpsbabel` can be used to add `waypoint` stanzas to GPX track and route files.
 
+* Simple CSV. See below for detail
+
 == Use Cases
 
 * Plan missions in apm / qpc, upload (& save) to iNav
@@ -150,6 +152,56 @@ $ impload convert samples/qpc_1.txt /tmp/qpc_1.mission
 $ mission2gpx.rb /tmp/qpc_1.mission /tmp/qpc_1_trk.gpx
 $ gpsbabel -i gpx -f /tmp/qpc_1_trk.gpx -x transform,wpt=trk -o gpx -F-  | ./impload store -
 ----
+
+== CSV Format
+
+https://github.com/stronnag/impload[impload] can upload and convert missions defined by a simple CSV file. The header line *must* be present and must be one of:
+
+----
+no,wp,lat,lon,alt,p1
+----
+or
+----
+wp,lat,lon,alt,p1
+----
+i.e. the waypint number is optional (for now); this may change if https://github.com/iNavFlight/inav/issues/154[iNav ever implements the full set of MW compatible waypoints].
+
+Sample files:
+----
+no,wp,lat,lon,alt,p1
+1,WAYPOINT,50.91066423,-1.53439790,20,0
+2,WAYPOINT,50.91051202,-1.53367907,20,0
+3,WAYPOINT,50.91023296,-1.53366834,20,0
+4,WAYPOINT,50.91024480,-1.53407335,20,0
+5,WAYPOINT,50.91008244,-1.53434694,20,0
+6,WAYPOINT,50.90991332,-1.53467149,20,0
+7,WAYPOINT,50.90997251,-1.53523743,20,0
+8,WAYPOINT,50.91006553,-1.53543323,20,0
+9,WAYPOINT,50.91075555,-1.53465271,20,0
+10,WAYPOINT,50.91068114,-1.53384000,20,0
+11,WAYPOINT,50.91038348,-1.53388828,20,0
+12,RTH,0.00000000,0.00000000,0,1
+----
+
+and without numbers, and 'lazy' wp name.
+
+----
+wp,lat,lon,alt,p1
+WP,50.91066423,-1.53439790,20,4.2
+WP,50.91051202,-1.53367907,20,4.2
+WP,50.91023296,-1.53366834,20,4.2
+WP,50.91024480,-1.53407335,20,4.2
+WP,50.91008244,-1.53434694,20,4.2
+WP,50.90991332,-1.53467149,20,4.2
+WP,50.90997251,-1.53523743,20,0
+WP,50.91006553,-1.53543323,20,0
+WP,50.91075555,-1.53465271,20,0
+WP,50.91068114,-1.53384000,20,0
+WP,50.91038348,-1.53388828,20,0
+RTH,0.00000000,0.00000000,0,1
+----
+
+Note that `p1` (aka `parameter1` in MW XML) is the leg speed (m/s) for WAYPOINTs and the landing flag for RTH (1 = land). `alt` (altitude) is integer metres.
 
 == Postscript
 
