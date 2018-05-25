@@ -203,6 +203,16 @@ RTH,0.00000000,0.00000000,0,1
 
 Note that `p1` (aka `parameter1` in MW XML) is the leg speed (m/s) for WAYPOINTs and the landing flag for RTH (1 = land). `alt` (altitude) is integer metres.
 
+=== CSV upload visualised in mwp
+
+image::csv_speed_rth.png[mwp/csv]
+
+
+=== CSV upload visualised in the configurator
+
+image::configurator.png[conf/csv]
+
+
 == Postscript
 
 The author knows how to spell "implode".
