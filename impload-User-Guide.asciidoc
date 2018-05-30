@@ -39,7 +39,7 @@ Binaries in the Release area (linux ia32/x86_64/arm7, Win32) if you don't want i
 
 ----
 $ impload --help
-Usage of ./impload [options] command [files ...]
+Usage of impload [options] command [files ...]
   -a int
     	Default altitude (m) (default 20)
   -b int
@@ -50,10 +50,13 @@ Usage of ./impload [options] command [files ...]
     	Adds RTH / Land for 'external' formats
   -force-rth
     	Adds RTH for 'external' formats
-  -s int
+  -s float
     	Default speed (m/s)
+  -v	Shows version
   command
 	Action required (upload|download|store|restore|convert|test)
+
+impload v0.150.433 commit 9a82ede / 2018-05-30
 ----
 
 === Commands
