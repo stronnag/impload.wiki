@@ -38,7 +38,7 @@ Binaries in the Release area (linux ia32/x86_64/arm7, Win32) if you don't want i
 == Usage
 
 ----
-$ ./impload --help
+$ impload --help
 Usage of ./impload [options] command [files ...]
   -a int
     	Default altitude (m) (default 20)
@@ -105,13 +105,13 @@ The https://github.com/stronnag/impload[impload] commands require zero, one or t
 === Convert a GPX track file to MW XML mission file
 
 ----
-impload convert qpc_1.txt qpc_1_trk.mission
+$ impload convert qpc_1.txt qpc_1_trk.mission
 ----
 
 === Store a QPC mission file to EEPROM
 
 ----
-$ ./impload store samples/qpc_0.txt
+$ impload store samples/qpc_0.txt
 2018/05/24 18:09:10 Using device /dev/ttyUSB0 115200
 INAV v2.0.0 SPRACINGF3 (e7ca7944) API 2.2 "vtail"
 Waypoints: 0 of 60, valid 0
@@ -158,14 +158,14 @@ image::mwp_mission.png[qpc]
 
 ==== Sample as GPX
 
-The sample apm/qpc file as converted to an MW XML mission, then to a GPX (using mwptools' https://github.com/stronnag/mwptools/blob/master/samples/mission2gpx.rb[mission2gpx.rb]), then loaded into the FC.
+The sample apm/qpc file as converted to an MW XML mission, then to a GPX (using mwptools' https://github.com/stronnag/mwptools/blob/master/samples/mission2gpx.rb[mission2gpx.rb]), then loaded into the FC. Somewhat contrived use case.
 
 image::viking-gpx.png[qpc]
 
 ----
 $ impload convert samples/qpc_1.txt /tmp/qpc_1.mission
 $ mission2gpx.rb /tmp/qpc_1.mission /tmp/qpc_1_trk.gpx
-$ gpsbabel -i gpx -f /tmp/qpc_1_trk.gpx -x transform,wpt=trk -o gpx -F-  | ./impload store -
+$ impload store tmp/qpc_1_trk.gpx
 ----
 
 == CSV Format
@@ -179,7 +179,7 @@ or
 ----
 wp,lat,lon,alt,p1
 ----
-i.e. the waypint number is optional (for now); this may change if https://github.com/iNavFlight/inav/issues/154[iNav ever implements the full set of MW compatible waypoints].
+i.e. the waypoint number is optional (for now); this may change if https://github.com/iNavFlight/inav/issues/154[iNav ever implements the full set of MW compatible waypoints (Issue 154)].
 
 Sample files:
 ----
