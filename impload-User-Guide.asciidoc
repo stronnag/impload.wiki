@@ -96,7 +96,7 @@ Options start with a hyphen and must precede the command being run. On Linux, ht
 
 === Files
 
-The https://github.com/stronnag/impload[impload] commands require zero, one or two file names. If file names are missing or are a single hyphen, then stdin (standard input) is used for readings and stdout (standard output) is used for writing. This allows pipelines to be used (see GPX / gpsbabel example below).
+The https://github.com/stronnag/impload[impload] commands require zero, one or two file names. If file names are missing or are a single hyphen, then stdin (standard input) is used for readings and stdout (standard output) is used for writing. This allows pipelines to be used.
 
 
 == Usage Examples
