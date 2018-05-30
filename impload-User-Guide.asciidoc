@@ -105,7 +105,7 @@ The https://github.com/stronnag/impload[impload] commands require zero, one or t
 === Convert a GPX track file to MW XML mission file
 
 ----
-impload convert - qpc_1_trk.mission
+impload convert qpc_1.txt qpc_1_trk.mission
 ----
 
 === Store a QPC mission file to EEPROM
