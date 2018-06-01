@@ -18,7 +18,7 @@ https://github.com/stronnag/impload[impload] supports the following file formats
 
 * GPX. A common format often used for GPS information. https://github.com/stronnag/impload[impload] works with GPX files containing tracks, routes or waypoints.
 
-* KML. Another common format; the export format for a number of well known tools like Google Earth. Mission should be defined as 'paths'.
+* KML (and KMZ). Another common format; the export format for a number of well known tools like Google Earth. Mission should be defined as 'paths'.
 
 * Simple CSV. See below for detail
 
