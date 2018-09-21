@@ -45,7 +45,7 @@ Usage of impload [options] command [files ...]
   -b int
     	Baud rate (default 115200)
   -d string
-    	Serial Device
+    	Device Name
   -force-land
     	Adds RTH / Land for 'external' formats
   -force-rth
@@ -89,13 +89,37 @@ The test command establishes communications with the flight controller and repor
 
 Options start with a hyphen and must precede the command being run. On Linux, https://github.com/stronnag/impload[impload] will attmept to access `/dev/ttyACM0` and `/dev/ttyUSB0`, so the device does not need to be specified if using these device nodes. On Windows and MacOS, it is necessary to specifiy the device name / node.
 
-* -d device : define the serial port.
+* -d device : define the device name
 * -b baudrate : define the baud rate (if not 115200 baud)
 * -a default-altitude : sets the default altitude unless it's otherwise defined. MW XML mission files, qpc/apm mission files,  GPX with the `<ele>` key and KML _may_ define altitude values, so the default value given on the command line is only used for missing (zero) values. The value is in metres.
 * -s default-speed : defines the default speed. This is used where a leg speed is not set in the input mission file. MW XML mission file is the only format that holds a speed value. If not set, the mission is flown at the speed set in FC configuration.
 * -force-rth : For GPX only, adds RTH  after the final waypoint.
 * -force-land. For GPX only, adds RTH with land after the final waypoint.
 
+==== Device Names
+
+impload supports a subset of the mwp device naming scheme:
+
+* `serial_device[@baudrate]`
+* `tcp://host:port`
+* `udp://remotehost:remote_port`
+* `udp://local_host:local_port/remote_host:remote_port`
+
+The baud rate given as an extended device name is preferred to -b
+
+For ESP8288 transparent serial over UDP (the recommended mode for ESP8266), the latter form is needed.
+
+==== Device Name examples
+
+----
+/dev/ttyUSB0@57600
+/dev/ttyACM0
+COM17@115200
+tcp://esp8266:23
+udp://:14014/esp-air:14014
+# both sides use port 14014, remote (FC) is esp-air, blank local name is understood as INADDR_ANY.
+
+----
 
 === Files
 
