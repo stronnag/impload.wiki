@@ -6,7 +6,7 @@ ifndef::env-github[]
 endif::[]
 = impload - Simple CLI tool for uploading misson plans to iNav
 
-https://github.com/stronnag/impload[impload], aka *iNav Mission Plan Loader*, is a cross-platform tool to  upload missions in a number of file formats to iNav. It can also download missions and convert between file formats.
+https://github.com/stronnag/impload[impload], aka *iNav Mission Plan Loader*, is a cross-platform, command line tool to  upload missions in a number of file formats to iNav. It can also download missions and convert between file formats.
 
 == Mission File formats
 
@@ -36,6 +36,8 @@ From source: `go get github.com/stronnag/impload`, binaries endup in `go/bin`, s
 Binaries in the Release area (linux ia32/x86_64/arm7, Win32) if you don't want it build it locally. The release archive provides standalone binaries for ARM Linux (arm7), Linux on ia32 and x86_64 and Windows.
 
 == Usage
+
+Run the executable for your platform in a terminal (Windows `cmd` or `powershell`). The majority of the examples are from Linux where the serial device should be autodetected; the examples are also relevant to MacOS and Windows, however you will need to speficially define the serial device, e.g. `-d COM7` on Windows, `-d /dev/tty.usbmodem14211` on MacOS.
 
 ----
 $ impload --help
