@@ -93,7 +93,7 @@ Options start with a hyphen and must precede the command being run. On Linux, ht
 
 * -d device : define the device name
 * -b baudrate : define the baud rate (if not 115200 baud)
-* -a default-altitude : sets the default altitude unless it's otherwise defined. MW XML mission files, qpc/apm mission files,  GPX with the `<ele>` key and KML _may_ define altitude values, so the default value given on the command line is only used for missing (zero) values. The value is in metres.
+* -a default-altitude : sets the default altitude unless it's otherwise defined. MW XML mission files, qpc/apm mission files and CSV _may_ define altitude values, so the default value given on the command line is only used for missing (zero) values. The value is in metres.
 * -s default-speed : defines the default speed. This is used where a leg speed is not set in the input mission file. MW XML mission file is the only format that holds a speed value. If not set, the mission is flown at the speed set in FC configuration.
 * -force-rth : For GPX only, adds RTH  after the final waypoint.
 * -force-land. For GPX only, adds RTH with land after the final waypoint.
