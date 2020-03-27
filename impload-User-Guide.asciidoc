@@ -201,60 +201,77 @@ $ impload store tmp/qpc_1_trk.gpx
 https://github.com/stronnag/impload[impload] can upload and convert missions defined by a simple CSV file. The header line *must* be present and must be one of:
 
 ----
-no,wp,lat,lon,alt,p1
+no,wp,lat,lon,alt,p1,p2
 ----
 or
 ----
-wp,lat,lon,alt,p1
+wp,lat,lon,alt,p1,p2
 ----
-i.e. the waypoint number is optional (for now); this may change if https://github.com/iNavFlight/inav/issues/154[iNav ever implements the full set of MW compatible waypoints (Issue 154)].
+i.e. the waypoint number is optional.
+
+As of impload 2.087.278 (2020-03-27), impload supports all the inav 2.5 waypoint types, as either text or numeric values for CSV import.
 
 Sample files:
 ----
-no,wp,lat,lon,alt,p1
-1,WAYPOINT,50.91066423,-1.53439790,20,0
-2,WAYPOINT,50.91051202,-1.53367907,20,0
-3,WAYPOINT,50.91023296,-1.53366834,20,0
-4,WAYPOINT,50.91024480,-1.53407335,20,0
-5,WAYPOINT,50.91008244,-1.53434694,20,0
-6,WAYPOINT,50.90991332,-1.53467149,20,0
-7,WAYPOINT,50.90997251,-1.53523743,20,0
-8,WAYPOINT,50.91006553,-1.53543323,20,0
-9,WAYPOINT,50.91075555,-1.53465271,20,0
-10,WAYPOINT,50.91068114,-1.53384000,20,0
-11,WAYPOINT,50.91038348,-1.53388828,20,0
-12,RTH,0.00000000,0.00000000,0,1
+no,wp,lat,lon,alt,p1,p2
+1,WAYPOINT,54.353319318038153,-4.5179273723848077,35,0.0,0
+2,WAYPOINT,54.353572350395972,-4.5193913118652516,35,0.0,0
+3,WAYPOINT,54.354454163955907,-4.5196617811150759,50,0.0,0
+4,WAYPOINT,54.354657830207479,-4.5186895986330455,50,0.0,0
+5,JUMP,0,0,0,2,2
+6,WAYPOINT,54.354668848061756,-4.5176009696657218,35,0.0,0
+7,WAYPOINT,54.354122567317191,-4.5172673708680122,35,0.0,0
+8,JUMP,0,0,0,1,1
+9,POSHOLD_TIME,54.353138333126651,-4.5190405596657968,35,45,0.0
+10,WAYPOINT,54.354847022143616,-4.518210497615712,35,0.0,0
+11,LAND,54.354052100964488,-4.5178091504726012,60,0,0
 ----
 
-and without numbers, and 'lazy' wp name.
+and without numbers, and 'lazy' wp name and some numeric values.
 
 ----
-wp,lat,lon,alt,p1
-WP,50.91066423,-1.53439790,20,4.2
-WP,50.91051202,-1.53367907,20,4.2
-WP,50.91023296,-1.53366834,20,4.2
-WP,50.91024480,-1.53407335,20,4.2
-WP,50.91008244,-1.53434694,20,4.2
-WP,50.90991332,-1.53467149,20,4.2
-WP,50.90997251,-1.53523743,20,0
-WP,50.91006553,-1.53543323,20,0
-WP,50.91075555,-1.53465271,20,0
-WP,50.91068114,-1.53384000,20,0
-WP,50.91038348,-1.53388828,20,0
-RTH,0.00000000,0.00000000,0,1
+wp,lat,lon,alt,p1,p2
+WP,54.353319318038153,-4.5179273723848077,35,0.0,0
+WP,54.353572350395972,-4.5193913118652516,35,0.0,0
+WP,54.354454163955907,-4.5196617811150759,50,0.0,0
+WP,54.354657830207479,-4.5186895986330455,50,0.0,0
+JUMP,0,0,0,2,2
+WP,54.354668848061756,-4.5176009696657218,35,0.0,0
+WP,54.354122567317191,-4.5172673708680122,35,0.0,0
+6,0,0,0,1,1
+POSHOLD_TIME,54.353138333126651,-4.5190405596657968,35,45,0.0
+WP,54.354847022143616,-4.518210497615712,35,0.0,0
+8,54.354052100964488,-4.5178091504726012,60,0,0
 ----
 
-Note that `p1` (aka `parameter1` in MW XML) is the leg speed (m/s) for WAYPOINTs and the landing flag for RTH (1 = land). `alt` (altitude) is integer metres.
+Both result in the following XML mission file:
+
+----
+<?xml version="1.0" encoding="utf-8"?>
+<mission>
+  <!--Created by "impload" v2.087.278 on 2020-03-27T07:47:46Z
+      <https://github.com/stronnag/impload>
+  -->
+  <version value="impload v2.087.278"/>
+  <missionitem no="1" action="WAYPOINT" lat="54.35331931803815" lon="-4.517927372384808" alt="35" parameter1="0" parameter2="0" parameter3="0"/>
+  <missionitem no="2" action="WAYPOINT" lat="54.35357235039597" lon="-4.519391311865252" alt="35" parameter1="0" parameter2="0" parameter3="0"/>
+  <missionitem no="3" action="WAYPOINT" lat="54.35445416395591" lon="-4.519661781115076" alt="50" parameter1="0" parameter2="0" parameter3="0"/>
+  <missionitem no="4" action="WAYPOINT" lat="54.35465783020748" lon="-4.5186895986330455" alt="50" parameter1="0" parameter2="0" parameter3="0"/>
+  <missionitem no="5" action="JUMP" lat="0" lon="0" alt="0" parameter1="2" parameter2="2" parameter3="0"/>
+  <missionitem no="6" action="WAYPOINT" lat="54.354668848061756" lon="-4.517600969665722" alt="35" parameter1="0" parameter2="0" parameter3="0"/>
+  <missionitem no="7" action="WAYPOINT" lat="54.35412256731719" lon="-4.517267370868012" alt="35" parameter1="0" parameter2="0" parameter3="0"/>
+  <missionitem no="8" action="JUMP" lat="0" lon="0" alt="0" parameter1="1" parameter2="1" parameter3="0"/>
+  <missionitem no="9" action="POSHOLD_TIME" lat="54.35313833312665" lon="-4.519040559665797" alt="35" parameter1="45" parameter2="0" parameter3="0"/>
+  <missionitem no="10" action="WAYPOINT" lat="54.354847022143616" lon="-4.518210497615712" alt="35" parameter1="0" parameter2="0" parameter3="0"/>
+  <missionitem no="11" action="LAND" lat="54.35405210096449" lon="-4.517809150472601" alt="60" parameter1="0" parameter2="0" parameter3="0"/>
+</mission>
+----
+
+Note that `p1` (aka `parameter1` in MW XML) is the leg speed (m/s) for WAYPOINTs and the landing flag for RTH (1 = land). `alt` (altitude) is integer metres. These aprameters (and others) are fully described in  https://github.com/iNavFlight/inav/wiki/MSP-Navigation-Messages[the inav wiki]. There is also an animated preview of this mission https://youtu.be/MTA42WUOjUY[as a short youtube video].
 
 === CSV upload visualised in mwp
 
-image::csv_speed_rth.png[mwp/csv]
-
-
-=== CSV upload visualised in the configurator
-
-image::configurator.png[conf/csv]
-
+image::eg_complex_mission.png[mwp/csv]
 
 == Postscript
 
