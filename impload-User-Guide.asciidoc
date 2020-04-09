@@ -138,6 +138,19 @@ $ impload convert test.gpx gpx_trk.mission
 
 === Store a QPC mission file to EEPROM
 
+impload supports the following QPC WPL types:
+
+* Waypoint (16)
+* Poshold_time (19)
+* RTH (20)
+* Land (21)
+* Jump (177)
+
+with the following recommendations / restrictions:
+
+* Provide explicit positions rather that 'use previous' values
+* Jump requires that the jump target preceeds the Jump WP.
+
 ----
 $ impload store samples/qpc_0.txt
 2018/05/24 18:09:10 Using device /dev/ttyUSB0 115200
