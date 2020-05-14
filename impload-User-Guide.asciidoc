@@ -20,6 +20,8 @@ https://github.com/stronnag/impload[impload] supports the following file formats
 
 * KML (and KMZ). Another common format; the export format for a number of well known tools like Google Earth. Mission should be defined as 'paths'.
 
+* mwp JSON format mission files.
+
 * Simple CSV. See below for detail
 
 == Use Cases
@@ -27,7 +29,7 @@ https://github.com/stronnag/impload[impload] supports the following file formats
 * Plan missions in apm, (QGC WPL 110) upload (& save) to iNav
 * Plan missions in any GPX creating GIS tool
 * Plan missions in Google Earth, save as KML, upload to FC
-* Backup missions made in the configurator (as MW XML mission files)
+* Convert "alien" formats to MW-XML.
 
 == Installation
 
