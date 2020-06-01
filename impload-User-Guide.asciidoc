@@ -152,6 +152,8 @@ with the following recommendations / restrictions:
 * Provide explicit positions rather that 'use previous' values
 * Jump to geo-referenced WPs
 
+https://github.com/stronnag/impload/wiki/QGC-WP-110-supported-WP-types[Tabular list of WP types] showing conversions.
+
 ----
 $ impload store samples/qpc_0.txt
 2018/05/24 18:09:10 Using device /dev/ttyUSB0 115200
