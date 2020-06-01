@@ -35,7 +35,7 @@ https://github.com/stronnag/impload[impload] supports the following file formats
 
 From source: `go get github.com/stronnag/impload`, binaries endup in `go/bin`, source in `go/src/github.com/stronnag/impload`. Requires `go` and `git`.
 
-Binaries in the Release area (linux ia32/x86_64/arm7, Win32) if you don't want it build it locally. The single https://github.com/stronnag/impload/releases[release archive] provides standalone binaries for ARM Linux (arm7), Linux on ia32 and x86_64 and Windows. Due to platform (cgo) restrictions, it is necessary for MacOS users to build the application locally.
+Binaries in the Release area (linux ia32/x86_64/arm7, Win32) if you don't want it build it locally. The single https://github.com/stronnag/impload/releases[release archive] provides standalone binaries for ARM Linux (arm7), Linux on ia32 and x86_64, MacOS, FreeBSD and Windows .
 
 == Usage
 
