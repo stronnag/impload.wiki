@@ -242,8 +242,7 @@ or
 
 i.e. the waypoint number is optional.
 
-As of impload 2.087.278 (2020-03-27), impload supports all the inav 2.5
-waypoint types, as either text or numeric values for CSV import.
+As of impload v3.021.370 (2021-01-21), impload supports all the inav 2.6 waypoint types, as either text or numeric values for CSV import.
 
 Sample files:
 
