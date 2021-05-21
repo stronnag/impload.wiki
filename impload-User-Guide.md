@@ -202,9 +202,15 @@ Sample Images
 Note that 'home' is notional in all cases, as we’re not at the field. It is not required by inav mission planners ([mwp](https://github.com/stronnag/mwptools), ezgui, mission planner for
 inav et al).
 
-### QGC Survey 
+### QGC Survey
 
-(tbd)
+Original survey plan:
+
+![qgc](images/qgc-survey.png)
+
+In [mwp](https://github.com/stronnag/mwptools) after `impload convert`:
+
+![mwp](images/mwp-survey-qgc.png)
 
 ### Sample QGC in apmplanner2
 
