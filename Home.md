@@ -1,3 +1,3 @@
 Welcome to the impload wiki!
 
-You can read the [[user guide in the wiki|impload-User-Guide]]
+There is a [user guide](https://stronnag.github.io/impload/) (github pages).
